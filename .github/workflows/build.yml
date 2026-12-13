@@ -34,7 +34,10 @@ jobs:
           docker run --rm --privileged -v "$PWD":/build -w /build debian:bookworm bash -c '
             set -e
             apt-get update
-            apt-get install -y --no-install-recommends live-build ca-certificates
+            # live-build plus the tools it calls to make the ISO (cpio for the installer initrd,
+            # xorriso/squashfs for the image, bootloaders for BIOS and UEFI).
+            apt-get install -y live-build ca-certificates cpio xorriso squashfs-tools \
+              debootstrap syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin mtools dosfstools
             lb config
             lb build
           '

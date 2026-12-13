@@ -1,3 +1,11 @@
 #!/bin/sh
+# Build with a log, and keep lb's exit code (a plain "| tee" would hide a failed build).
 set -e
-lb build noauto "${@}" 2>&1 | tee build.log
+rm -f .build-status
+{ lb build noauto "${@}" 2>&1 || echo "$?" > .build-status; } | tee build.log
+if [ -f .build-status ]; then
+	status=$(cat .build-status)
+	rm -f .build-status
+	echo "lb build failed (exit $status) — see build.log" >&2
+	exit "$status"
+fi
