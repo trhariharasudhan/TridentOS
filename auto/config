@@ -1,0 +1,18 @@
+#!/bin/sh
+# TridentOS build settings (Debian live-build). Run via: sudo lb config && sudo lb build
+set -e
+
+lb config noauto \
+	--distribution bookworm \
+	--archive-areas "main contrib non-free-firmware" \
+	--security true \
+	--updates true \
+	--apt-recommends false \
+	--binary-images iso-hybrid \
+	--debian-installer live \
+	--debian-installer-gui true \
+	--iso-application "TridentOS" \
+	--iso-publisher "Trident - https://trident-tech.vercel.app" \
+	--iso-volume "TridentOS 0.1" \
+	--bootappend-live "boot=live components quiet splash hostname=tridentos username=trident apparmor=1 security=apparmor" \
+	"${@}"

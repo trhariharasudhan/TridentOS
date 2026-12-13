@@ -1,0 +1,22 @@
+# Light XFCE desktop: runs well on older laptops (4 GB RAM).
+xorg
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-terminal
+xfce4-power-manager
+xfce4-pulseaudio-plugin
+xfce4-screenshooter
+xfce4-whiskermenu-plugin
+thunar
+thunar-archive-plugin
+mousepad
+ristretto
+desktop-base
+network-manager-gnome
+pipewire-audio
+pavucontrol
+firefox-esr
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-taml

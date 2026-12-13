@@ -1,0 +1,12 @@
+# Security first: firewall on, AppArmor on, automatic security updates, a password manager.
+ufw
+gufw
+apparmor
+apparmor-profiles
+apparmor-profiles-extra
+apparmor-utils
+unattended-upgrades
+apt-listchanges
+needrestart
+keepassxc
+cryptsetup

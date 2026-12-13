@@ -1,0 +1,48 @@
+#!/bin/sh
+# TridentOS: security defaults and branding, applied inside the image while it is built.
+set -e
+
+echo "TridentOS: security defaults"
+
+# Firewall on at boot: block incoming, allow outgoing. (ufw can't load rules inside the build
+# chroot, so set its config files; it applies them on first boot.)
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+sed -i 's/^DEFAULT_INPUT_POLICY=.*/DEFAULT_INPUT_POLICY="DROP"/' /etc/default/ufw
+sed -i 's/^DEFAULT_OUTPUT_POLICY=.*/DEFAULT_OUTPUT_POLICY="ACCEPT"/' /etc/default/ufw
+systemctl enable ufw
+
+systemctl enable apparmor
+systemctl enable unattended-upgrades
+
+# Nothing listens on the network by default.
+for svc in avahi-daemon cups-browsed ssh; do
+	if systemctl list-unit-files "$svc.service" >/dev/null 2>&1; then
+		systemctl disable "$svc.service" || true
+	fi
+done
+
+echo "TridentOS: branding"
+
+# os-release: diverted so a base-files upgrade doesn't overwrite it.
+if [ ! -e /usr/lib/os-release.debian ]; then
+	dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+fi
+cat > /usr/lib/os-release <<'OSR'
+PRETTY_NAME="TridentOS 0.1 (based on Debian 12)"
+NAME="TridentOS"
+VERSION_ID="0.1"
+VERSION="0.1 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=tridentos
+ID_LIKE=debian
+HOME_URL="https://github.com/trhariharasudhan/TridentOS"
+SUPPORT_URL="https://trident-tech.vercel.app"
+BUG_REPORT_URL="https://github.com/trhariharasudhan/TridentOS/issues"
+OSR
+
+# Default desktop wallpaper through Debian's own mechanism.
+update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+	desktop-background /usr/share/backgrounds/tridentos/wallpaper.png 100
+update-alternatives --set desktop-background /usr/share/backgrounds/tridentos/wallpaper.png
+
+chmod 0755 /usr/local/bin/trident-check

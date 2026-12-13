@@ -1,0 +1,14 @@
+# Base tools and hardware support.
+sudo
+curl
+ca-certificates
+htop
+git
+python3
+bash-completion
+command-not-found
+firmware-linux-free
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
