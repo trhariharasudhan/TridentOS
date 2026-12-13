@@ -60,12 +60,14 @@ tests/check-config.sh   # package lists, scripts, sysctl format, boot line, trid
 shellcheck -s sh auto/* config/hooks/normal/*.hook.chroot
 ```
 
-CI runs these on every push and builds the full ISO on `main` (see `.github/workflows/build.yml`).
+CI runs these on every push, builds the full ISO on `main`, and then **boots it in QEMU**
+(`tests/boot-test.sh`): the boot must reach the login prompt, with AppArmor, the firewall and automatic
+updates started and the TridentOS banner shown. The serial boot log is kept as a CI artifact.
 
 ## Status
 
-**v0.1, first release.** The ISO is built by CI; booting and installing are tested by hand in a VM
-(VirtualBox/QEMU) before each release. Ideas next: a first-boot welcome app, a graphical
+**v0.1, alpha.** The ISO is built and boot-tested in CI (QEMU). Installing to a disk and real
+hardware (Wi-Fi, graphics, sleep) still need hands-on testing. Ideas next: a first-boot welcome app, a graphical
 `trident-check`, automatic Timeshift snapshots before upgrades, and Secure Boot notes.
 
 MIT licensed (build configuration and scripts). The packages inside the ISO keep their own Debian licenses.
